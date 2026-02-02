@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaststätte Weiberwirtschaft Suhl | Gutbürgerliche Küche & Gemütlichkeit</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <style>
+        :root {
+            --warm-dark: #1a1612;
+            --warm-brown: #2d2518;
+            --accent-gold: #c9a227;
+            --accent-amber: #d4a03c;
+            --cream: #faf6f0;
+            --text-light: #f5f0e8;
+            --text-muted: #a89f8a;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--warm-dark);
+            color: var(--text-light);
+        }
+        
+        .font-display { font-family: 'Playfair Display', serif; }
+        
+        .bg-texture {
+            background-color: var(--warm-dark);
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a227' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .hero-overlay {
+            background: linear-gradient(180deg, rgba(26, 22, 18, 0.3) 0%, rgba(26, 22, 18, 0.8) 50%, var(--warm-dark) 100%);
+        }
+        
+        .glass-warm {
+            background: rgba(45, 37, 24, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(201, 162, 39, 0.15);
+            border-radius: 20px;
+        }
+        
+        .card-hover {
+            transition: all 0.4s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            border-color: rgba(201, 162, 39, 0.4);
+        }
+        
+        .gold-gradient {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber), var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn-gold {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber));
+            transition: all 0.3s ease;
+        }
+        
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(201, 162, 39, 0.3);
+        }
+        
+        .btn-outline-gold {
+            background: transparent;
+            border: 2px solid var(--accent-gold);
+            color: var(--accent-gold);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-gold:hover {
+            background: rgba(201, 162, 39, 0.1);
+        }
+        
+        .ornament {
+            color: var(--accent-gold);
+            font-size: 2rem;
+        }
+        
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .animate-fade-up { animation: fade-in-up 0.8s ease forwards; }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        
+        .delay-1 { animation-delay: 0.15s; }
+        .delay-2 { animation-delay: 0.3s; }
+        .delay-3 { animation-delay: 0.45s; }
+        .delay-4 { animation-delay: 0.6s; }
+        
+        .menu-item {
+            border-bottom: 1px solid rgba(201, 162, 39, 0.2);
+        }
+        
+        .menu-item:last-child { border-bottom: none; }
+        
+        .review-card {
+            background: linear-gradient(145deg, rgba(45, 37, 24, 0.8), rgba(26, 22, 18, 0.9));
+            border: 1px solid rgba(201, 162, 39, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-[#1a1612e6] backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center">
+                    <i data-lucide="wine" class="w-5 h-5 text-white"></i>
+                </div>
+                <span class="font-display text-xl font-bold">Weiberwirtschaft</span>
+            </div>
+            <div class="hidden xl:flex items-center gap-8">
+                <a href="#ueber-uns" class="text-white/70 hover:text-amber-400 transition-colors text-sm font-medium">Über uns</a>
+                <a href="#speisekarte" class="text-white/70 hover:text-amber-400 transition-colors text-sm font-medium">Speisekarte</a>
+                <a href="#events" class="text-white/70 hover:text-amber-400 transition-colors text-sm font-medium">Veranstaltungen</a>
+                <a href="#galerie" class="text-white/70 hover:text-amber-400 transition-colors text-sm font-medium">Galerie</a>
+                <a href="#kontakt" class="text-white/70 hover:text-amber-400 transition-colors text-sm font-medium">Kontakt</a>
+            </div>
+            <button class="btn-gold px-6 py-2.5 rounded-full font-medium text-sm text-black flex items-center gap-2">
+                Tisch reservieren
+                <i data-lucide="phone" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background with warm gradient -->
+        <div class="absolute inset-0 bg-gradient-to-br from-[#2d1f1a] via-[#1a1612] to-[#0f0c0a]"></div>
+        
+        <!-- Decorative elements -->
+        <div class="absolute top-1/4 left-10 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-1/4 right-10 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl"></div>
+        
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+            <div class="animate-fade-up inline-flex items-center gap-2 px-4 py-2 glass-warm text-sm mb-8">
+                <i data-lucide="map-pin" class="w-4 h-4 text-amber-400"></i>
+                <span class="text-amber-200">Suhl, Thüringen</span>
+            </div>
+            
+            <h1 class="animate-fade-up delay-1 font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-tight mb-6">
+                Tradition &<br>
+                <span class="gold-gradient">Gemütlichkeit</span>
+            </h1>
+            
+            <p class="animate-fade-up delay-2 text-xl md:text-2xl text-white/60 max-w-3xl mx-auto mb-10">
+                Erleben Sie herzliche Gastlichkeit, deftige thüringer Küche und unvergessliche Momente in unserer Gaststätte.
+            </p>
+            
+            <div class="animate-fade-up delay-3 flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                <button class="btn-gold px-8 py-4 rounded-full font-semibold text-lg flex items-center gap-2 text-black w-full sm:w-auto justify-center">
+                    Tisch reservieren
+                    <i data-lucide="calendar" class="w-5 h-5"></i>
+                </button>
+                <button class="btn-outline-gold px-8 py-4 rounded-full font-semibold text-lg flex items-center gap-2 w-full sm:w-auto justify-center">
+                    <i data-lucide="scroll" class="w-5 h-5"></i>
+                    Speisekarte
+                </button>
+            </div>
+            
+            <!-- Rating Badge -->
+            <div class="animate-fade-up delay-4 inline-flex items-center gap-4 glass-warm px-6 py-4">
+                <div class="flex items-center gap-1">
+                    <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i>
+                </div>
+                <div class="w-px h-6 bg-white/20"></div>
+                <div class="text-left">
+                    <div class="font-semibold">4,9 Sterne</div>
+                    <div class="text-white/50 text-sm">Google Bewertungen</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Decorative wine glasses -->
+        <div class="absolute top-1/3 right-[15%] animate-float hidden lg:block">
+            <div class="glass-warm p-4 rounded-xl">
+                <i data-lucide="wine-glass" class="w-8 h-8 text-amber-400"></i>
+            </div>
+        </div>
+        <div class="absolute bottom-1/3 left-[10%] animate-float hidden lg:block" style="animation-delay: -3s;">
+            <div class="glass-warm p-4 rounded-xl">
+                <i data-lucide="utensils" class="w-8 h-8 text-amber-400"></i>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-warm p-8 text-center card-hover">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-500/20 flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="clock" class="w-8 h-8 text-amber-400"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-semibold mb-3">Geöffnet</h3>
+                    <p class="text-white/60 mb-2">Di - Sa: 11:00 - 23:00</p>
+                    <p class="text-white/60">So: 10:00 - 22:00</p>
+                    <p class="text-white/40 text-sm mt-4">Montag Ruhetag</p>
+                </div>
+                
+                <div class="glass-warm p-8 text-center card-hover">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-500/20 flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="map-pin" class="w-8 h-8 text-amber-400"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-semibold mb-3">Standort</h3>
+                    <p class="text-white/60 mb-2">Friedrich-König-Straße 12</p>
+                    <p class="text-white/60">98527 Suhl</p>
+                    <p class="text-white/40 text-sm mt-4">Zentrale Lage</p>
+                </div>
+                
+                <div class="glass-warm p-8 text-center card-hover">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-500/20 flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="phone" class="w-8 h-8 text-amber-400"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-semibold mb-3">Reservierung</h3>
+                    <p class="text-white/60 mb-2">Tel: 03681 123456</p>
+                    <p class="text-white/60">info@weiberwirtschaft.de</p>
+                    <p class="text-white/40 text-sm mt-4">Auch per WhatsApp</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Über uns Section -->
+    <section id="ueber-uns" class="py-24 bg-white/02">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="text-amber-400 text-sm font-medium tracking-wider uppercase">Über uns</span>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold mt-4 mb-6">
+                        Wo Thüringer Herzlichkeit<br><span class="gold-gradient">zu Hause ist</span>
+                    </h2>
+                    <p class="text-white/60 text-lg mb-6">
+                        Seit über 25 Jahren begrüßen wir unsere Gäste mit offenen Armen und deftigen thüringer Spezialitäten. In der Weiberwirtschaft verbinden wir traditionelle Kochkunst mit modernem Komfort.
+                    </p>
+                    <p class="text-white/60 mb-8">
+                        Unser Team legt besonderen Wert auf frische Zutaten aus der Region, herzlichen Service und eine Atmosphäre, in der man sich wie zuhause fühlt.
+                    </p>
+                    
+                    <div class="flex items-center gap-8">
+                        <div>
+                            <div class="text-3xl font-bold gold-gradient">25+</div>
+                            <div class="text-white/40 text-sm">Jahre Tradition</div>
+                        </div>
+                        <div class="w-px h-12 bg-white/10"></div>
+                        <div>
+                            <div class="text-3xl font-bold gold-gradient">500+</div>
+                            <div class="text-white/40 text-sm">Sitzplätze</div>
+                        </div>
+                        <div class="w-px h-12 bg-white/10"></div>
+                        <div>
+                            <div class="text-3xl font-bold gold-gradient">100%</div>
+                            <div class="text-white/40 text-sm">Regional</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="glass-warm p-4 rounded-2xl">
+                        <div class="aspect-[4/3] rounded-xl bg-gradient-to-br from-amber-900/50 to-amber-800/30 flex items-center justify-center">
+                            <div class="text-center">
+                                <i data-lucide="image" class="w-16 h-16 text-amber-400/50 mx-auto mb-4"></i>
+                                <p class="text-white/40">Restaurant Interior</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 glass-warm p-4 rounded-xl">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="award" class="w-8 h-8 text-amber-400"></i>
+                            <div>
+                                <div class="font-semibold">Thüringer Kochkunst</div>
+                                <div class="text-white/40 text-sm">Ausgezeichnet 2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Speisekarte Preview -->
+    <section id="speisekarte" class="py-24">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-amber-400 text-sm font-medium tracking-wider uppercase">Speisekarte</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold mt-4 mb-4">Herzhaft & Deftig</h2>
+                <p class="text-white/50 max-w-xl mx-auto">Frisch zubereitet mit Zutaten aus Thüringen und Umgebung</p>
+            </div>
+            
+            <!-- Starters -->
+            <div class="glass-warm p-8 mb-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <i data-lucide="appetizer" class="w-6 h-6 text-amber-400"></i>
+                    <h3 class="font-display text-2xl font-semibold">Vorspeisen</h3>
+                </div>
+                <div class="space-y-4">
+                    <div class="menu-item pb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-semibold">Thüringer Schlachtplatte</h4>
+                            <span class="text-amber-400 font-semibold">€14,50</span>
+                        </div>
+                        <p class="text-white/50 text-sm">Hausgemachte Blutwurst, Leberwurst, Schwartenwurst mit Sauerkraut und Brot</p>
+                    </div>
+                    <div class="menu-item pb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-semibold">Brotzeitbrett</h4>
+                            <span class="text-amber-400 font-semibold">€12,00</span>
+                        </div>
+                        <p class="text-white/50 text-sm">Verschiedene Hausmacher Wurstsorten, Käse, Gurke und Hausbrot</p>
+                    </div>
+                    <div class="menu-item pb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-semibold">Gebackener Feta</h4>
+                            <span class="text-amber-400 font-semibold">€9,50</span>
+                        </div>
+                        <p class="text-white/50 text-sm">Mit Honig, Sesam und Rosmarin serviert mit Ciabatta</p>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-semibold">Thüringer Rostbrätwurst</h4>
+                            <span class="text-amber-400 font-semibold">€8,50</span>
+                        </div>
+                        <p class="text-white/50 text-sm">Gegrillt mit Sauerkraut und Brot</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Dishes -->
+            <div class="glass-warm p-8 mb-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <i data-lucide="utensils-crossed" class="w-6 h-6 text-amber-400"></i>
+                    <h3 class="font-display text-2xl font-semibold">Hauptgerichte</h3>
+                </div>
+                <div class="space-y-4">
+                    <div class="menu-item pb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-semibold">Thüringer Sauerbraten</h4>
+                            <span class="text-amber-400 font-semibold">€22,00</span>
+                        </div>
+                        <p class="text-white/50 text-sm">Mit Rotkohl, Klößen und Preiselbeeren</p>
+                    </div>
+                    <div class="menu-item pb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-semibold">Wildgulasch</h4>
+                            <span class="text-amber-400 font-semibold">€19,50</span>
+                        </div>
+                        <p class="text-white/50 text-sm">Vom Reh mit Pilzen, Spätzle und Preiselbeeren</p>
+                    </div>
+                    <div class="menu-item pb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-semibold">Schweinebraten</h4>
+                            <span class="text-amber-400 font-semibold">€18,00</span>
+                        </div>
+                        <p class="text-white/50 text-sm">Mit dunklem Bierjus, Klößen und Rotkohl</p>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-semibold">Vegetarischer Kräutertopf</h4>
+                            <span class="text-amber-400 font-semibold">€15,50</span>
+                        </div>
+                        <p class="text-white/50 text-sm">Frische Gemüsevariationen mit Kräutern und Kartoffeln</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Desserts -->
+            <div class="glass-warm p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <i data-lucide="cake" class="w-6 h-6 text-amber-400"></i>
+                    <h3 class="font-display text-2xl font-semibold">Desserts</h3>
+                </div>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="menu-item md:border-0 pb-0">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-semibold">Thüringer Rote Grütze</h4>
+                            <span class="text-amber-400 font-semibold">€6,50</span>
+                        </div>
+                        <p class="text-white/50 text-sm">Mit Vanillesauce</p>
+                    </div>
+                    <div class="menu-item md:border-0 pb-0">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-semibold">Apfelstrudel</h4>
+                            <span class="text-amber-400 font-semibold">€7,00</span>
+                        </div>
+                        <p class="text-white/50 text-sm">Mit Vanillesauce oder Schlagsahne</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-10">
+                <button class="btn-outline-gold px-8 py-3 rounded-full font-medium flex items-center gap-2 mx-auto">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    Vollständige Speisekarte
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Events Section -->
+    <section id="events" class="py-24 bg-white/02">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-amber-400 text-sm font-medium tracking-wider uppercase">Veranstaltungen</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold mt-4 mb-4">Kommende Highlights</h2>
+                <p class="text-white/50 max-w-xl mx-auto">Regelmäßige Events und Specials in unserer Gaststätte</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass-warm p-6 card-hover">
+                    <div class="w-full aspect-[16/10] bg-gradient-to-br from-amber-900/40 to-orange-900/20 rounded-xl mb-4 flex items-center justify-center">
+                        <i data-lucide="music" class="w-12 h-12 text-amber-400/50"></i>
+                    </div>
+                    <div class="flex items-center gap-2 text-amber-400 text-sm mb-2">
+                        <i data-lucide="calendar" class="w-4 h-4"></i>
+                        Jeden Freitag
+                    </div>
+                    <h3 class="font-display text-xl font-semibold mb-2">Live Musik</h3>
+                    <p class="text-white/50 text-sm">Regionalbands und Musiker sorgen für gute Stimmung</p>
+                </div>
+                
+                <div class="glass-warm p-6 card-hover">
+                    <div class="w-full aspect-[16/10] bg-gradient-to-br from-amber-900/40 to-orange-900/20 rounded-xl mb-4 flex items-center justify-center">
+                        <i data-lucide="beer" class="w-12 h-12 text-amber-400/50"></i>
+                    </div>
+                    <div class="flex items-center gap-2 text-amber-400 text-sm mb-2">
+                        <i data-lucide="calendar" class="w-4 h-4"></i>
+                        Jeden Samstag
+                    </div>
+                    <h3 class="font-display text-xl font-semibold mb-2">Bierabend</h3>
+                    <p class="text-white/50 text-sm">Spezialbiere und deftige Brotzeit</p>
+                </div>
+                
+                <div class="glass-warm p-6 card-hover">
+                    <div class="w-full aspect-[16/10] bg-gradient-to-br from-amber-900/40 to-orange-900/20 rounded-xl mb-4 flex items-center justify-center">
+                        <i data-lucide="family" class="w-12 h-12 text-amber-400/50"></i>
+                    </div>
+                    <div class="flex items-center gap-2 text-amber-400 text-sm mb-2">
+                        <i data-lucide="calendar" class="w-4 h-4"></i>
+                        Sonntags
+                    </div>
+                    <h3 class="font-display text-xl font-semibold mb-2">Familien-Sonntag</h3>
+                    <p class="text-white/50 text-sm">Kinder willkommen, Spielecke vorhanden</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Reviews -->
+    <section class="py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-amber-400 text-sm font-medium tracking-wider uppercase">Gästebewertungen</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold mt-4 mb-4">Das sagen unsere Gäste</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="review-card p-6 rounded-2xl">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                    </div>
+                    <p class="text-white/70 mb-6 italic">"Absolut empfehlenswert! Der Sauerbraten war der beste, den ich je gegessen habe. Sehr freundliches Personal und gemütliche Atmosphäre."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center font-semibold">MK</div>
+                        <div>
+                            <div class="font-medium">Michael K.</div>
+                            <div class="text-white/40 text-sm">Google Review</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="review-card p-6 rounded-2xl">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                    </div>
+                    <p class="text-white/70 mb-6 italic">"Super Traditionelles Restaurant mit authentischer thüringer Küche. Die Schlachtplatte ist ein Muss! Werde definitiv wiederkommen."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center font-semibold">SW</div>
+                        <div>
+                            <div class="font-medium">Sabine W.</div>
+                            <div class="text-white/40 text-sm">Google Review</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="review-card p-6 rounded-2xl">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                    </div>
+                    <p class="text-white/70 mb-6 italic">"Wunderschönes Ambiente und ausgezeichnetes Essen. Die Preise sind fair und die Portionen großzügig. Sehr zu empfehlen!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center font-semibold">RT</div>
+                        <div>
+                            <div class="font-medium">Rolf T.</div>
+                            <div class="text-white/40 text-sm">Google Review</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="py-20">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="glass-warm p-12 lg:p-16 rounded-3xl text-center">
+                <span class="text-amber-400 text-sm font-medium tracking-wider uppercase">Reservierung</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold mt-4 mb-6">Wir freuen uns auf Sie!</h2>
+                <p class="text-white/60 text-lg mb-10 max-w-2xl mx-auto">
+                    Ob Familienfeier, Firmenevent oder gemütlicher Abend zu zweit – bei uns finden Sie den richtigen Rahmen.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <button class="btn-gold px-10 py-4 rounded-full font-semibold text-lg flex items-center gap-2 text-black w-full sm:w-auto justify-center">
+                        <i data-lucide="phone" class="w-5 h-5"></i>
+                        03681 123456
+                    </button>
+                    <button class="btn-outline-gold px-10 py-4 rounded-full font-semibold text-lg flex items-center gap-2 w-full sm:w-auto justify-center">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="py-16 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center">
+                            <i data-lucide="wine" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <span class="font-display
